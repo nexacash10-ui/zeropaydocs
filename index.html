@@ -1,15 +1,16 @@
+```html
 <!DOCTYPE html>
-<html lang="en" class="antialiased">
+<html lang="en" class="antialiased scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroPayDocs — 100% Free Resume &amp; Invoice Builder (No Paywalls)</title>
-  <meta name="description" content="Build crisp, ATS-friendly resumes and professional invoices 100% free in your browser. Zero sign-up, zero watermarks, zero paywalls." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ZeroPayDocs — 100% Free Resume &amp; Invoice Builder | 10 Global Templates</title>
+  <meta name="description" content="1M+ People Choice. Build an ATS-friendly resume with 10 world-famous templates or a professional invoice with digital signature. 100% free forever, no sign-up, zero watermarks." />
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,34 +26,28 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           boxShadow: {
-            'paper': '0 20px 50px -12px rgba(15, 23, 42, 0.16), 0 4px 16px -4px rgba(15, 23, 42, 0.08)',
-            'paper-dark': '0 25px 60px -12px rgba(0, 0, 0, 0.55), 0 4px 20px -4px rgba(0, 0, 0, 0.35)',
-            'glow': '0 0 24px -4px rgba(79, 70, 229, 0.45)',
+            'paper': '0 22px 55px -12px rgba(15, 23, 42, 0.18), 0 4px 18px -4px rgba(15, 23, 42, 0.08)',
+            'paper-dark': '0 25px 60px -12px rgba(0, 0, 0, 0.65), 0 4px 20px -4px rgba(0, 0, 0, 0.45)',
+            'glow': '0 0 28px -4px rgba(79, 70, 229, 0.5)',
           }
         }
       }
     };
   </script>
 
-  <!-- Lucide Icons CDN -->
+  <!-- Lucide Icons & Confetti CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Canvas Confetti CDN -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <style>
-    /* Base smooth transitions and custom scrollbars */
-    :root {
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
-      --accent-border: #c7d2fe;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
+    /* Zero horizontal overflow on mobile (360px+) */
+    html, body {
+      max-width: 100vw;
       overflow-x: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
     }
 
-    /* Subtle SaaS background grid pattern for preview workspace */
+    /* Subtle SaaS dot-grid background */
     .bg-dot-grid {
       background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
       background-size: 20px 20px;
@@ -61,102 +56,80 @@
       background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
     }
 
-    /* Custom sleek scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.55);
-    }
+    /* Hide scrollbar for horizontal strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Micro-interaction animations */
+    /* Sleek scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+
+    /* Micro-animations */
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
     @keyframes toastIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
     @keyframes pulseSoft {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.88); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
-    .animate-fade-slide {
-      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .animate-fade-slide { animation: fadeSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-toast { animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .animate-pulse-dot { animation: pulseSoft 2s ease-in-out infinite; }
 
-    .animate-toast {
-      animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .animate-pulse-dot {
-      animation: pulseSoft 2.2s ease-in-out infinite;
-    }
-
-    /* Segmented mode pill slider */
-    .mode-pill-slider {
-      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), width 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-    }
-
-    /* A4 Paper exact dimensions in px at 96dpi (210mm x 297mm = 794px x 1123px) */
+    /* A4 Paper logical 96dpi dimensions (210mm x 297mm = 794px x 1123px) */
     #a4-paper {
       width: 794px;
       min-height: 1123px;
       background: #ffffff;
       color: #0f172a;
-      transform-origin: top center;
-      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      transform-origin: top left;
+      will-change: transform;
     }
 
-    /* Form input polish */
+    #signature-canvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Form inputs */
     .z-input {
       width: 100%;
+      min-width: 0;
       border-radius: 0.625rem;
       border: 1px solid rgb(226 232 240);
       background-color: rgb(255 255 255);
-      padding: 0.55rem 0.8rem;
+      padding: 0.55rem 0.75rem;
       font-size: 0.875rem;
       line-height: 1.35;
       color: rgb(15 23 42);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .z-input:focus {
       outline: none;
       border-color: #6366f1;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
     }
     .dark .z-input {
       border-color: rgb(51 65 85);
-      background-color: rgb(15 23 42 / 0.75);
+      background-color: rgb(15 23 42 / 0.85);
       color: rgb(241 245 249);
     }
     .dark .z-input:focus {
       border-color: #818cf8;
-      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22);
     }
     .z-label {
       display: block;
@@ -164,24 +137,21 @@
       font-weight: 600;
       color: rgb(71 85 105);
       margin-bottom: 0.35rem;
-      letter-spacing: 0.01em;
     }
-    .dark .z-label {
-      color: rgb(148 163 184);
-    }
+    .dark .z-label { color: rgb(148 163 184); }
 
     /* =====================================================================
        TRUE ATS-FRIENDLY VECTOR PDF PRINT STYLES
-       Hides all app chrome, prints ONLY #a4-paper at crisp 1:1 A4 scale
+       Hides EVERYTHING except #a4-paper for crisp A4 PDF export
        ===================================================================== */
     @media print {
       @page {
         size: A4 portrait;
         margin: 0;
       }
-
       html, body {
         width: 210mm !important;
+        max-width: none !important;
         height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -191,23 +161,26 @@
         print-color-adjust: exact !important;
         overflow: visible !important;
       }
-
-      /* Hide all UI controls, header, editor, toolbars, toasts, modals, footers */
       #app-header,
+      #hero-section,
       #editor-pane,
       #preview-toolbar,
+      #templates-showcase,
+      #why-section,
+      #reviews-section,
+      #faq-section,
+      #site-footer,
       #mobile-switcher,
-      #privacy-footer,
       #toast-container,
       #confirm-modal,
+      #backup-modal,
       .no-print {
         display: none !important;
       }
-
-      /* Reset layout containers so preview takes full page cleanly */
+      #builder-section,
       #main-workspace,
       #preview-pane,
-      #preview-scroll-area,
+      #preview-stage,
       #a4-scale-wrapper {
         display: block !important;
         position: static !important;
@@ -222,8 +195,8 @@
         background-image: none !important;
         box-shadow: none !important;
         border: none !important;
+        border-radius: 0 !important;
       }
-
       #a4-paper {
         width: 210mm !important;
         min-height: 297mm !important;
@@ -233,8 +206,6 @@
         border-radius: 0 !important;
         border: none !important;
       }
-
-      /* Clean page break rules */
       .print-avoid-break {
         break-inside: avoid;
         page-break-inside: avoid;
@@ -246,2053 +217,165 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300">
 
   <!-- ===================================================================
-       STICKY GLASSMORPHISM TOP NAVIGATION BAR
+       1. STICKY GLASSMORPHISM NAVBAR (2-Row Mobile / 1-Row Desktop)
        =================================================================== -->
-  <header id="app-header" class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl transition-colors">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4">
+  <header id="app-header" class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl transition-colors">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-4 min-w-0">
 
-      <!-- Brand Logo & Badge -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/25 ring-1 ring-white/20">
-          <!-- Sleek Custom Vector Icon -->
-          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <path d="M9 14l2 2 4-4"></path>
-          </svg>
-        </div>
-        <div class="flex flex-col">
-          <div class="flex items-center gap-2">
-            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-none">
-              ZeroPay<span class="text-indigo-600 dark:text-indigo-400">Docs</span>
-            </span>
-            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              100% Free Forever
+      <!-- Row 1 (Mobile) / Left+Right (Desktop) -->
+      <div class="flex items-center justify-between gap-2 w-full md:w-auto md:contents min-w-0">
+        <!-- Brand Logo -->
+        <a href="#hero-section" class="flex items-center gap-2 shrink-0 min-w-0 group">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/25 ring-1 ring-white/20 shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M9 14l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-none truncate">
+                ZeroPay<span class="text-indigo-600 dark:text-indigo-400">Docs</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">FREE</span>
+            </div>
+            <span class="hidden lg:block text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+              1M+ Users &bull; 10 Global Templates
             </span>
           </div>
-          <span class="hidden md:block text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
-            No Sign-Up &bull; No Watermarks &bull; ATS-Ready
-          </span>
+        </a>
+
+        <!-- Desktop Center Mode Switcher -->
+        <div class="hidden md:flex items-center p-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-inner shrink-0">
+          <button type="button" onclick="switchMode('resume')" data-mode-btn="resume" class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Resume Builder</span>
+          </button>
+          <button type="button" onclick="switchMode('invoice')" data-mode-btn="invoice" class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap">
+            <i data-lucide="receipt" class="w-4 h-4"></i>
+            <span>Invoice Generator</span>
+          </button>
+        </div>
+
+        <!-- Right Action Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+            <span id="save-status-text">Auto-saved</span>
+          </div>
+
+          <button type="button" onclick="openBackupModal()" title="Backup / Restore JSON" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all active:scale-95">
+            <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
+          </button>
+
+          <button type="button" onclick="toggleTheme()" title="Toggle Dark / Light Mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all active:scale-95">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          </button>
+
+          <button type="button" onclick="handleDownloadPDF()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-indigo-500/25 hover:shadow-glow active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Download PDF</span>
+            <span class="sm:hidden">PDF</span>
+          </button>
         </div>
       </div>
 
-      <!-- Center Segmented Pill Mode Switcher -->
-      <div class="relative flex items-center p-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-inner">
-        <div id="mode-slider" class="mode-pill-slider absolute top-1 bottom-1 left-1 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-200/70 dark:border-slate-700/80 pointer-events-none"></div>
-        <button
-          id="btn-mode-resume"
-          type="button"
-          onclick="switchMode('resume')"
-          class="relative z-10 flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
-        >
-          <i data-lucide="file-text" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
-          <span>Resume<span class="hidden md:inline"> Builder</span></span>
+      <!-- Row 2 (Mobile Only <768px): Full-Width Mode Switcher -->
+      <div class="flex md:hidden items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 w-full">
+        <button type="button" onclick="switchMode('resume')" data-mode-btn="resume" class="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>Resume Builder</span>
         </button>
-        <button
-          id="btn-mode-invoice"
-          type="button"
-          onclick="switchMode('invoice')"
-          class="relative z-10 flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
-        >
-          <i data-lucide="receipt" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
-          <span>Invoice<span class="hidden md:inline"> Generator</span></span>
-        </button>
-      </div>
-
-      <!-- Right Controls: Auto-save Status, Dark Mode Toggle, Download CTA -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <!-- Auto-save status indicator -->
-        <div id="save-status" class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-400">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot"></span>
-          <span id="save-status-text">Saved locally</span>
-        </div>
-
-        <!-- Theme Toggle -->
-        <button
-          id="btn-theme-toggle"
-          type="button"
-          onclick="toggleTheme()"
-          title="Toggle Dark / Light Workspace"
-          class="p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-all active:scale-95"
-        >
-          <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-          <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-        </button>
-
-        <!-- Primary Download ATS PDF Button -->
-        <button
-          id="btn-download-pdf"
-          type="button"
-          onclick="handleDownloadPDF()"
-          class="group relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-indigo-500/25 hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer"
-        >
-          <i data-lucide="download" class="w-4 h-4 transition-transform group-hover:translate-y-0.5"></i>
-          <span class="hidden sm:inline">Download ATS PDF</span>
-          <span class="sm:hidden">PDF</span>
+        <button type="button" onclick="switchMode('invoice')" data-mode-btn="invoice" class="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all">
+          <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+          <span>Invoice Generator</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- ===================================================================
-       MAIN SPLIT-SCREEN WORKSPACE
+       2. EYE-CATCHING ANIMATED HERO SECTION
        =================================================================== -->
-  <main id="main-workspace" class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto relative">
+  <section id="hero-section" class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 dark:from-indigo-950/30 dark:via-slate-950 dark:to-slate-950">
+    <!-- Decorative soft glow blobs -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[300px] bg-gradient-to-r from-indigo-500/20 via-violet-500/20 to-emerald-500/15 blur-3xl rounded-full"></div>
 
-    <!-- LEFT PANEL: FORM EDITOR -->
-    <section
-      id="editor-pane"
-      class="w-full lg:w-[46%] xl:w-[44%] border-r border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 flex flex-col lg:h-[calc(100vh-4rem)] lg:overflow-hidden"
-    >
-      <!-- Editor Top Sub-bar: Section Tabs + Quick Actions -->
-      <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/40 shrink-0">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <h1 id="editor-heading" class="font-display font-bold text-base text-slate-900 dark:text-white tracking-tight">
-              Resume Details
-            </h1>
-            <p id="editor-subheading" class="text-xs text-slate-500 dark:text-slate-400">
-              Changes appear instantly on your A4 preview.
-            </p>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button
-              type="button"
-              onclick="loadSampleData()"
-              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 border border-indigo-200/70 dark:border-indigo-500/30 transition-all active:scale-95"
-              title="Load polished sample data"
-            >
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              <span>Load Sample</span>
-            </button>
-            <button
-              type="button"
-              onclick="openClearConfirm()"
-              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/15 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700 transition-all active:scale-95"
-              title="Clear all fields in current mode"
-            >
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>Clear</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Dynamic Section Tabs -->
-        <div id="editor-tabs" class="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar">
-          <!-- Populated dynamically by JS -->
-        </div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
+      <!-- Animated Trust Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 border border-indigo-200/80 dark:border-indigo-500/30 shadow-sm mb-5 animate-float">
+        <span class="flex h-2 w-2 relative">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
+          1M+ People Choice &bull; 100% Free Forever
+        </span>
       </div>
 
-      <!-- Scrollable Form Body -->
-      <div id="editor-form-container" class="flex-1 overflow-y-auto p-4 sm:p-5 pb-24 lg:pb-6 space-y-5">
-        <!-- Populated dynamically by JS -->
+      <!-- Bold Headline -->
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] tracking-tight text-slate-900 dark:text-white leading-[1.12] max-w-4xl mx-auto">
+        Build an ATS-Friendly Resume &amp; Invoice in Minutes —
+        <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500 bg-clip-text text-transparent">$0 Forever</span>
+      </h1>
+
+      <p class="mt-4 text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Fill in your details once and instantly switch between <strong>10 world-famous recruiter-vetted templates</strong>. Zero paywalls, zero sign-up, zero watermarks.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="#builder-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-500/30 hover:shadow-glow transition-all active:scale-[0.98]">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Start Building Now — It's Free</span>
+        </a>
+        <a href="#templates-showcase" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-slate-200 dark:border-slate-700 shadow-sm transition-all active:scale-[0.98]">
+          <i data-lucide="layout-grid" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+          <span>Explore 10 Templates</span>
+        </a>
       </div>
 
-      <!-- Compact Privacy-First Footer (Hidden in Print) -->
-      <div id="privacy-footer" class="hidden lg:flex items-center justify-between gap-2 px-5 py-2.5 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-900/60 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
-        <div class="flex items-center gap-1.5">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
-          <span><strong>100% Privacy-First:</strong> Runs locally in your browser. Zero servers, zero tracking, zero paywalls.</span>
+      <!-- Live Trust Stats Bar -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="font-display font-extrabold text-xl sm:text-2xl text-indigo-600 dark:text-indigo-400">1M+</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Users Worldwide</div>
         </div>
-      </div>
-    </section>
-
-    <!-- RIGHT PANEL: LIVE A4 PREVIEW WORKSPACE -->
-    <section
-      id="preview-pane"
-      class="hidden lg:flex flex-1 flex-col bg-slate-100/90 dark:bg-slate-900/90 bg-dot-grid lg:h-[calc(100vh-4rem)] overflow-hidden relative"
-    >
-      <!-- Preview Toolbar: Templates, Accent Swatches, Zoom Controls -->
-      <div id="preview-toolbar" class="px-4 py-2.5 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
-
-        <!-- Template Switcher -->
-        <div class="flex items-center gap-2">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 hidden sm:inline">Template</span>
-          <div id="template-selector" class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <!-- Populated dynamically -->
-          </div>
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="font-display font-extrabold text-xl sm:text-2xl text-violet-600 dark:text-violet-400">10 Global</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">ATS-Ready Templates</div>
         </div>
-
-        <!-- Accent Color Swatches & Zoom -->
-        <div class="flex items-center gap-3">
-          <div class="flex items-center gap-1.5" role="group" aria-label="Accent Color">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 hidden xl:inline mr-1">Accent</span>
-            <div id="color-swatches" class="flex items-center gap-1.5">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <div class="h-5 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
-
-          <!-- Zoom Controls -->
-          <div class="hidden sm:flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-lg border border-slate-200/80 dark:border-slate-800 text-xs font-medium">
-            <button type="button" onclick="setZoom('fit')" id="zoom-fit" class="px-2 py-0.5 rounded-md transition-colors">Fit</button>
-            <button type="button" onclick="setZoom(0.75)" id="zoom-75" class="px-2 py-0.5 rounded-md transition-colors">75%</button>
-            <button type="button" onclick="setZoom(0.9)" id="zoom-90" class="px-2 py-0.5 rounded-md transition-colors">90%</button>
-            <button type="button" onclick="setZoom(1)" id="zoom-100" class="px-2 py-0.5 rounded-md transition-colors">100%</button>
-          </div>
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="font-display font-extrabold text-xl sm:text-2xl text-amber-500">4.9 / 5 &#9733;</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">User Rating</div>
         </div>
-      </div>
-
-      <!-- Scrollable A4 Canvas Area -->
-      <div id="preview-scroll-area" class="flex-1 overflow-auto p-4 sm:p-8 pb-28 lg:pb-12 flex justify-center items-start">
-        <div id="a4-scale-wrapper" class="relative flex justify-center transition-all duration-200">
-          <!-- Crisp White A4 Sheet -->
-          <article id="a4-paper" class="shadow-paper dark:shadow-paper-dark rounded-[3px] overflow-hidden ring-1 ring-slate-900/5">
-            <!-- Live rendered Resume or Invoice HTML -->
-          </article>
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="font-display font-extrabold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400">0% Paywall</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">No Sign-Up Required</div>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================================================================
-       MOBILE / TABLET FLOATING BOTTOM VIEW SWITCHER
-       =================================================================== -->
-  <div id="mobile-switcher" class="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center p-1.5 rounded-full bg-slate-900/90 dark:bg-slate-800/95 backdrop-blur-xl shadow-2xl border border-white/15">
-    <button
-      id="mob-btn-editor"
-      type="button"
-      onclick="setMobileView('editor')"
-      class="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm"
-    >
-      <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-      <span>Editor</span>
-    </button>
-    <button
-      id="mob-btn-preview"
-      type="button"
-      onclick="setMobileView('preview')"
-      class="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all text-slate-300 hover:text-white"
-    >
-      <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-      <span>Live Preview</span>
-    </button>
-  </div>
-
-  <!-- ===================================================================
-       CUSTOM CONFIRMATION MODAL (No browser confirm() used)
-       =================================================================== -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
-    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 animate-fade-slide">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Clear Current Form?</h3>
-          <p id="confirm-modal-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-            This will reset all fields in the current document to blank. You can always reload sample data anytime.
-          </p>
-        </div>
-      </div>
-      <div class="flex items-center justify-end gap-2 mt-5">
-        <button
-          type="button"
-          onclick="closeClearConfirm()"
-          class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-        >
-          Cancel
-        </button>
-        <button
-          type="button"
-          onclick="confirmClearForm()"
-          class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 shadow-sm transition-colors"
-        >
-          Yes, Clear Form
-        </button>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- ===================================================================
-       TOAST NOTIFICATION CONTAINER
+       3. INTERACTIVE BUILDER WORKSPACE (Split-Screen Desktop / Switcher Mobile)
        =================================================================== -->
-  <div id="toast-container" class="fixed bottom-20 lg:bottom-5 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2rem)]"></div>
-
-  <!-- ===================================================================
-       APPLICATION JAVASCRIPT ENGINE
-       =================================================================== -->
-  <script>
-    /* -------------------------------------------------------------------
-       1. CONSTANTS, ACCENT PALETTES & SAMPLE DATA
-       ------------------------------------------------------------------- */
-    const STORAGE_KEY = 'zeropaydocs_state_v1';
-
-    const ACCENT_COLORS = [
-      { id: 'indigo',  name: 'Indigo',  hex: '#4f46e5', soft: '#eef2ff', border: '#c7d2fe', dark: '#3730a3' },
-      { id: 'emerald', name: 'Emerald', hex: '#059669', soft: '#ecfdf5', border: '#a7f3d0', dark: '#065f46' },
-      { id: 'slate',   name: 'Slate',   hex: '#334155', soft: '#f1f5f9', border: '#cbd5e1', dark: '#0f172a' },
-      { id: 'blue',    name: 'Blue',    hex: '#2563eb', soft: '#eff6ff', border: '#bfdbfe', dark: '#1e40af' },
-      { id: 'rose',    name: 'Rose',    hex: '#e11d48', soft: '#fff1f2', border: '#fecdd3', dark: '#9f1239' },
-      { id: 'amber',   name: 'Amber',   hex: '#d97706', soft: '#fffbeb', border: '#fde68a', dark: '#92400e' },
-    ];
-
-    const CURRENCIES = [
-      { code: 'USD', symbol: '$', label: 'USD ($)' },
-      { code: 'EUR', symbol: '€', label: 'EUR (€)' },
-      { code: 'GBP', symbol: '£', label: 'GBP (£)' },
-      { code: 'BDT', symbol: '৳', label: 'BDT (৳)' },
-      { code: 'INR', symbol: '₹', label: 'INR (₹)' },
-      { code: 'CAD', symbol: 'C$', label: 'CAD (C$)' },
-      { code: 'AUD', symbol: 'A$', label: 'AUD (A$)' },
-    ];
-
-    function getSampleResume() {
-      return {
-        personal: {
-          fullName: 'Alex Morgan',
-          jobTitle: 'Senior Full-Stack Product Engineer',
-          email: 'alex.morgan@example.com',
-          phone: '+1 (415) 890-4321',
-          location: 'San Francisco, CA',
-          website: 'linkedin.com/in/alexmorgan • github.com/alexmorgan',
-          summary: 'Product-focused Full-Stack Engineer with 7+ years of experience building high-scale SaaS platforms and design systems. Proven track record of cutting page load times by 45%, leading cross-functional squads, and shipping user-centric web applications used by 2M+ monthly active users.'
-        },
-        experience: [
-          {
-            id: 'exp-1',
-            title: 'Senior Software Engineer',
-            company: 'Linearity Cloud Inc.',
-            location: 'San Francisco, CA (Hybrid)',
-            dates: 'Jan 2023 – Present',
-            bullets: 'Architected a real-time collaborative workspace in TypeScript and React, increasing daily active engagement by 34%.\nReduced cloud infrastructure spend by $140K/year by migrating heavy document rendering pipelines to client-side WebAssembly.\nMentored 5 mid-level engineers and established automated CI/CD quality gates that lowered production regressions by 52%.'
-          },
-          {
-            id: 'exp-2',
-            title: 'Full-Stack Developer',
-            company: 'StripeFlow Payments',
-            location: 'Austin, TX (Remote)',
-            dates: 'Jun 2020 – Dec 2022',
-            bullets: 'Built multi-currency invoicing and checkout APIs handling $18M+ in monthly transaction volume with 99.98% uptime.\nRedesigned merchant onboarding dashboards using Tailwind CSS, improving activation conversion rate from 41% to 63%.\nCollaborated closely with Product and Design teams to ship accessible, WCAG 2.1 AA compliant UI components.'
-          }
-        ],
-        education: [
-          {
-            id: 'edu-1',
-            degree: 'B.S. in Computer Science',
-            institution: 'University of California, Berkeley',
-            year: '2016 – 2020',
-            gpa: 'GPA: 3.85 / 4.0 • Dean’s Honors List'
-          }
-        ],
-        skills: 'TypeScript, React, Next.js, Node.js, PostgreSQL, Tailwind CSS, GraphQL, Docker, AWS, System Design, UI/UX Architecture, CI/CD',
-        certifications: 'AWS Certified Solutions Architect – Associate (2024)\nMeta Front-End Developer Professional Certificate (2022)\nOpen-Source Maintainer: FastPDF-JS (4.2k+ GitHub Stars)'
-      };
-    }
-
-    function getEmptyResume() {
-      return {
-        personal: {
-          fullName: '',
-          jobTitle: '',
-          email: '',
-          phone: '',
-          location: '',
-          website: '',
-          summary: ''
-        },
-        experience: [
-          { id: 'exp-' + Date.now(), title: '', company: '', location: '', dates: '', bullets: '' }
-        ],
-        education: [
-          { id: 'edu-' + Date.now(), degree: '', institution: '', year: '', gpa: '' }
-        ],
-        skills: '',
-        certifications: ''
-      };
-    }
-
-    function getSampleInvoice() {
-      const today = new Date();
-      const due = new Date(today);
-      due.setDate(due.getDate() + 14);
-      const fmt = (d) => d.toISOString().split('T')[0];
-
-      return {
-        logo: '',
-        currency: 'USD',
-        invoiceNumber: 'INV-2026-0142',
-        issueDate: fmt(today),
-        dueDate: fmt(due),
-        status: 'Unpaid',
-        from: {
-          name: 'Morgan Digital Studio LLC',
-          email: 'billing@morgandigital.co',
-          phone: '+1 (415) 890-4321',
-          address: '548 Market St, Suite 41200\nSan Francisco, CA 94104, USA'
-        },
-        to: {
-          name: 'Apex Ventures Group',
-          email: 'accounts@apexventures.io',
-          address: '220 Lexington Ave, Floor 12\nNew York, NY 10016, USA'
-        },
-        items: [
-          { id: 'item-1', description: 'SaaS Web Application UI/UX Design & Interactive Prototype', qty: 1, rate: 2400 },
-          { id: 'item-2', description: 'Frontend Engineering (React + Tailwind Responsive Build)', qty: 35, rate: 95 },
-          { id: 'item-3', description: 'Performance Optimization & Technical SEO Audit', qty: 1, rate: 650 }
-        ],
-        taxRate: 5,
-        discountRate: 10,
-        notes: 'Payment is due within 14 days via Bank Wire (ACH/SWIFT) or Wise.\nAccount Name: Morgan Digital Studio LLC | Routing: 026073150 | Account: 8392014452\nThank you for your business!'
-      };
-    }
-
-    function getEmptyInvoice() {
-      const today = new Date().toISOString().split('T')[0];
-      return {
-        logo: '',
-        currency: 'USD',
-        invoiceNumber: 'INV-001',
-        issueDate: today,
-        dueDate: today,
-        status: 'Draft',
-        from: { name: '', email: '', phone: '', address: '' },
-        to: { name: '', email: '', address: '' },
-        items: [{ id: 'item-' + Date.now(), description: '', qty: 1, rate: 0 }],
-        taxRate: 0,
-        discountRate: 0,
-        notes: ''
-      };
-    }
-
-    /* -------------------------------------------------------------------
-       2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
-       ------------------------------------------------------------------- */
-    let state = {
-      mode: 'resume',             // 'resume' | 'invoice'
-      theme: 'light',             // 'light' | 'dark'
-      resumeTemplate: 'modern',   // 'modern' | 'executive' | 'minimal'
-      invoiceTemplate: 'saas',    // 'saas' | 'classic'
-      accentId: 'indigo',
-      zoom: 'fit',                // 'fit' | 0.75 | 0.9 | 1
-      resumeTab: 'personal',      // 'personal' | 'experience' | 'education' | 'skills'
-      invoiceTab: 'details',      // 'details' | 'parties' | 'items' | 'summary'
-      mobileView: 'editor',       // 'editor' | 'preview'
-      resume: getSampleResume(),
-      invoice: getSampleInvoice()
-    };
-
-    let saveTimer = null;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            resume: parsed.resume ? { ...getEmptyResume(), ...parsed.resume } : getSampleResume(),
-            invoice: parsed.invoice ? { ...getEmptyInvoice(), ...parsed.invoice } : getSampleInvoice()
-          };
-        } else {
-          // Respect OS theme preference on first visit
-          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            state.theme = 'dark';
-          }
-        }
-      } catch (err) {
-        console.warn('ZeroPayDocs: Could not load saved state, using defaults.', err);
-      }
-    }
-
-    function saveState() {
-      const statusText = document.getElementById('save-status-text');
-      if (statusText) statusText.textContent = 'Saving...';
-
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          if (statusText) statusText.textContent = 'Saved locally';
-        } catch (err) {
-          console.warn('ZeroPayDocs: localStorage quota exceeded.', err);
-          if (statusText) statusText.textContent = 'Storage full';
-          showToast('Browser storage limit reached (try a smaller logo image).', 'warning');
-        }
-      }, 220);
-    }
-
-    /* -------------------------------------------------------------------
-       3. SECURITY & FORMATTING HELPERS
-       ------------------------------------------------------------------- */
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    function nl2br(str) {
-      return escapeHtml(str).replace(/\n/g, '<br>');
-    }
-
-    function getAccent() {
-      return ACCENT_COLORS.find((c) => c.id === state.accentId) || ACCENT_COLORS[0];
-    }
-
-    function getCurrencySymbol() {
-      const curr = CURRENCIES.find((c) => c.code === state.invoice.currency) || CURRENCIES[0];
-      return curr.symbol;
-    }
-
-    function formatMoney(amount) {
-      const num = Number(amount) || 0;
-      return getCurrencySymbol() + num.toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    function calcInvoiceTotals() {
-      const subtotal = state.invoice.items.reduce((sum, item) => {
-        return sum + ((parseFloat(item.qty) || 0) * (parseFloat(item.rate) || 0));
-      }, 0);
-      const discountRate = Math.max(0, Math.min(100, parseFloat(state.invoice.discountRate) || 0));
-      const taxRate = Math.max(0, Math.min(100, parseFloat(state.invoice.taxRate) || 0));
-      const discountAmount = subtotal * (discountRate / 100);
-      const taxableAmount = Math.max(0, subtotal - discountAmount);
-      const taxAmount = taxableAmount * (taxRate / 100);
-      const grandTotal = taxableAmount + taxAmount;
-      return { subtotal, discountRate, discountAmount, taxRate, taxAmount, grandTotal };
-    }
-
-    /* -------------------------------------------------------------------
-       4. TOAST NOTIFICATIONS & MODAL
-       ------------------------------------------------------------------- */
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-
-      const styles = {
-        success: 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-800 dark:border-slate-200',
-        info: 'bg-indigo-600 text-white border-indigo-500',
-        warning: 'bg-amber-600 text-white border-amber-500'
-      };
-      const icons = {
-        success: 'check-circle-2',
-        info: 'info',
-        warning: 'alert-circle'
-      };
-
-      const toast = document.createElement('div');
-      toast.className = `pointer-events-auto animate-toast flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium ${styles[type] || styles.success}`;
-      toast.innerHTML = `
-        <i data-lucide="${icons[type] || 'check-circle-2'}" class="w-4 h-4 shrink-0"></i>
-        <span class="leading-snug">${escapeHtml(message)}</span>
-      `;
-
-      container.appendChild(toast);
-      lucide.createIcons({ nodes: [toast] });
-
-      setTimeout(() => {
-        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        setTimeout(() => toast.remove(), 260);
-      }, 3600);
-    }
-
-    function openClearConfirm() {
-      const modal = document.getElementById('confirm-modal');
-      const desc = document.getElementById('confirm-modal-desc');
-      desc.textContent = state.mode === 'resume'
-        ? 'This will clear all fields in your Resume draft. Your Invoice draft will remain untouched.'
-        : 'This will clear all fields in your Invoice draft. Your Resume draft will remain untouched.';
-      modal.classList.remove('hidden');
-      lucide.createIcons({ nodes: [modal] });
-    }
-
-    function closeClearConfirm() {
-      document.getElementById('confirm-modal').classList.add('hidden');
-    }
-
-    function confirmClearForm() {
-      if (state.mode === 'resume') {
-        state.resume = getEmptyResume();
-      } else {
-        state.invoice = getEmptyInvoice();
-      }
-      closeClearConfirm();
-      saveState();
-      renderEditorForm();
-      renderPreview();
-      showToast('Form cleared. Ready for a fresh start!', 'info');
-    }
-
-    function loadSampleData() {
-      if (state.mode === 'resume') {
-        state.resume = getSampleResume();
-      } else {
-        state.invoice = getSampleInvoice();
-      }
-      saveState();
-      renderEditorForm();
-      renderPreview();
-      showToast('Sample data loaded!', 'success');
-    }
-
-    /* -------------------------------------------------------------------
-       5. MODE, THEME, ZOOM & MOBILE VIEW SWITCHERS
-       ------------------------------------------------------------------- */
-    function applyTheme() {
-      const html = document.documentElement;
-      if (state.theme === 'dark') {
-        html.classList.add('dark');
-      } else {
-        html.classList.remove('dark');
-      }
-    }
-
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      applyTheme();
-      saveState();
-    }
-
-    function updateModeSlider() {
-      const btnResume = document.getElementById('btn-mode-resume');
-      const btnInvoice = document.getElementById('btn-mode-invoice');
-      const slider = document.getElementById('mode-slider');
-      if (!btnResume || !btnInvoice || !slider) return;
-
-      const activeBtn = state.mode === 'resume' ? btnResume : btnInvoice;
-      const inactiveBtn = state.mode === 'resume' ? btnInvoice : btnResume;
-
-      activeBtn.classList.add('text-slate-900', 'dark:text-white');
-      activeBtn.classList.remove('text-slate-500', 'dark:text-slate-400', 'hover:text-slate-800');
-      inactiveBtn.classList.remove('text-slate-900', 'dark:text-white');
-      inactiveBtn.classList.add('text-slate-500', 'dark:text-slate-400', 'hover:text-slate-800');
-
-      const offsetLeft = activeBtn.offsetLeft - 4; // account for p-1 (4px)
-      slider.style.width = `${activeBtn.offsetWidth}px`;
-      slider.style.transform = `translateX(${offsetLeft}px)`;
-    }
-
-    function switchMode(newMode) {
-      if (state.mode === newMode) return;
-      state.mode = newMode;
-      saveState();
-      updateModeSlider();
-      renderEditorTabs();
-      renderEditorForm();
-      renderPreviewToolbar();
-      renderPreview();
-      updateA4Scale();
-    }
-
-    function setMobileView(view) {
-      state.mobileView = view;
-      const editorPane = document.getElementById('editor-pane');
-      const previewPane = document.getElementById('preview-pane');
-      const btnEditor = document.getElementById('mob-btn-editor');
-      const btnPreview = document.getElementById('mob-btn-preview');
-
-      if (window.innerWidth < 1024) {
-        if (view === 'editor') {
-          editorPane.classList.remove('hidden');
-          previewPane.classList.add('hidden');
-          previewPane.classList.remove('flex');
-          btnEditor.className = 'flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm';
-          btnPreview.className = 'flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all text-slate-300 hover:text-white';
-        } else {
-          editorPane.classList.add('hidden');
-          previewPane.classList.remove('hidden');
-          previewPane.classList.add('flex');
-          btnPreview.className = 'flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm';
-          btnEditor.className = 'flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all text-slate-300 hover:text-white';
-          setTimeout(updateA4Scale, 40);
-        }
-      }
-    }
-
-    function setZoom(val) {
-      state.zoom = val;
-      saveState();
-      updateZoomButtons();
-      updateA4Scale();
-    }
-
-    function updateZoomButtons() {
-      const map = { 'fit': 'zoom-fit', 0.75: 'zoom-75', 0.9: 'zoom-90', 1: 'zoom-100' };
-      Object.entries(map).forEach(([k, id]) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const isActive = String(state.zoom) === String(k);
-        el.className = isActive
-          ? 'px-2 py-0.5 rounded-md transition-colors bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-          : 'px-2 py-0.5 rounded-md transition-colors text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
-      });
-    }
-
-    function updateA4Scale() {
-      const scrollArea = document.getElementById('preview-scroll-area');
-      const paper = document.getElementById('a4-paper');
-      const wrapper = document.getElementById('a4-scale-wrapper');
-      if (!scrollArea || !paper || !wrapper) return;
-
-      const availableWidth = scrollArea.clientWidth - (window.innerWidth < 640 ? 24 : 64);
-      const paperWidth = 794;
-      let scale = 1;
-
-      if (state.zoom === 'fit' || window.innerWidth < 640) {
-        scale = Math.min(1, Math.max(0.32, availableWidth / paperWidth));
-      } else {
-        scale = Number(state.zoom) || 1;
-      }
-
-      paper.style.transform = `scale(${scale})`;
-      // Adjust wrapper dimensions so scrolling height matches scaled paper accurately
-      const rawHeight = paper.offsetHeight || 1123;
-      wrapper.style.width = `${paperWidth * scale}px`;
-      wrapper.style.height = `${rawHeight * scale}px`;
-    }
-
-    /* -------------------------------------------------------------------
-       6. PREVIEW TOOLBAR (TEMPLATES & ACCENT SWATCHES)
-       ------------------------------------------------------------------- */
-    function renderPreviewToolbar() {
-      const tplContainer = document.getElementById('template-selector');
-      const swatchContainer = document.getElementById('color-swatches');
-
-      const templates = state.mode === 'resume'
-        ? [
-            { id: 'modern', label: 'Modern Clean' },
-            { id: 'executive', label: 'Executive Classic' },
-            { id: 'minimal', label: 'Minimalist Tech' }
-          ]
-        : [
-            { id: 'saas', label: 'Modern SaaS' },
-            { id: 'classic', label: 'Classic Corporate' }
-          ];
-
-      const activeTpl = state.mode === 'resume' ? state.resumeTemplate : state.invoiceTemplate;
-
-      tplContainer.innerHTML = templates.map((t) => {
-        const active = t.id === activeTpl;
-        return `
-          <button
-            type="button"
-            onclick="selectTemplate('${t.id}')"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
-              active
-                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-            }"
-          >
-            ${t.label}
-          </button>
-        `;
-      }).join('');
-
-      swatchContainer.innerHTML = ACCENT_COLORS.map((c) => {
-        const active = c.id === state.accentId;
-        return `
-          <button
-            type="button"
-            onclick="selectAccent('${c.id}')"
-            title="${c.name}"
-            style="background-color: ${c.hex};"
-            class="w-5 h-5 rounded-full transition-transform hover:scale-110 active:scale-95 ${
-              active ? 'ring-2 ring-offset-2 ring-slate-900 dark:ring-white dark:ring-offset-slate-950 scale-110' : 'opacity-85 hover:opacity-100'
-            }"
-          ></button>
-        `;
-      }).join('');
-
-      updateZoomButtons();
-    }
-
-    function selectTemplate(tplId) {
-      if (state.mode === 'resume') {
-        state.resumeTemplate = tplId;
-      } else {
-        state.invoiceTemplate = tplId;
-      }
-      saveState();
-      renderPreviewToolbar();
-      renderPreview(true);
-    }
-
-    function selectAccent(colorId) {
-      state.accentId = colorId;
-      saveState();
-      renderPreviewToolbar();
-      renderPreview();
-    }
-
-    /* -------------------------------------------------------------------
-       7. EDITOR TABS & DYNAMIC FORM RENDERING
-       ------------------------------------------------------------------- */
-    function renderEditorTabs() {
-      const heading = document.getElementById('editor-heading');
-      const subheading = document.getElementById('editor-subheading');
-      const tabsEl = document.getElementById('editor-tabs');
-
-      if (state.mode === 'resume') {
-        heading.textContent = 'Resume Builder';
-        subheading.textContent = 'ATS-optimized structure. Instant A4 preview.';
-      } else {
-        heading.textContent = 'Invoice Generator';
-        subheading.textContent = 'Auto-calculating totals. Ready to send.';
-      }
-
-      const tabs = state.mode === 'resume'
-        ? [
-            { id: 'personal', label: 'Personal', icon: 'user' },
-            { id: 'experience', label: 'Experience', icon: 'briefcase' },
-            { id: 'education', label: 'Education', icon: 'graduation-cap' },
-            { id: 'skills', label: 'Skills & Extras', icon: 'award' }
-          ]
-        : [
-            { id: 'details', label: 'Details & Logo', icon: 'sliders-horizontal' },
-            { id: 'parties', label: 'From / Bill To', icon: 'building-2' },
-            { id: 'items', label: 'Line Items', icon: 'list-ordered' },
-            { id: 'summary', label: 'Totals & Notes', icon: 'calculator' }
-          ];
-
-      const activeTab = state.mode === 'resume' ? state.resumeTab : state.invoiceTab;
-
-      tabsEl.innerHTML = tabs.map((t) => {
-        const active = t.id === activeTab;
-        return `
-          <button
-            type="button"
-            onclick="selectEditorTab('${t.id}')"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
-              active
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white'
-            }"
-          >
-            <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
-            <span>${t.label}</span>
-          </button>
-        `;
-      }).join('');
-
-      lucide.createIcons({ nodes: [tabsEl] });
-    }
-
-    function selectEditorTab(tabId) {
-      if (state.mode === 'resume') {
-        state.resumeTab = tabId;
-      } else {
-        state.invoiceTab = tabId;
-      }
-      renderEditorTabs();
-      renderEditorForm();
-    }
-
-    function renderEditorForm() {
-      const container = document.getElementById('editor-form-container');
-      if (!container) return;
-
-      let html = '';
-      if (state.mode === 'resume') {
-        html = renderResumeFormTab(state.resumeTab);
-      } else {
-        html = renderInvoiceFormTab(state.invoiceTab);
-      }
-
-      container.innerHTML = `<div class="animate-fade-slide space-y-5">${html}</div>`;
-      lucide.createIcons({ nodes: [container] });
-    }
-
-    /* --- RESUME FORM TABS --- */
-    function renderResumeFormTab(tab) {
-      const r = state.resume;
-
-      if (tab === 'personal') {
-        const p = r.personal;
-        return `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="sm:col-span-2">
-              <label class="z-label">Full Name</label>
-              <input type="text" class="z-input" placeholder="e.g. Alex Morgan" value="${escapeHtml(p.fullName)}" oninput="updateResumePersonal('fullName', this.value)" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="z-label">Professional Title</label>
-              <input type="text" class="z-input" placeholder="e.g. Senior Full-Stack Engineer" value="${escapeHtml(p.jobTitle)}" oninput="updateResumePersonal('jobTitle', this.value)" />
-            </div>
-            <div>
-              <label class="z-label">Email Address</label>
-              <input type="email" class="z-input" placeholder="alex@example.com" value="${escapeHtml(p.email)}" oninput="updateResumePersonal('email', this.value)" />
-            </div>
-            <div>
-              <label class="z-label">Phone Number</label>
-              <input type="text" class="z-input" placeholder="+1 (555) 123-4567" value="${escapeHtml(p.phone)}" oninput="updateResumePersonal('phone', this.value)" />
-            </div>
-            <div>
-              <label class="z-label">Location</label>
-              <input type="text" class="z-input" placeholder="San Francisco, CA" value="${escapeHtml(p.location)}" oninput="updateResumePersonal('location', this.value)" />
-            </div>
-            <div>
-              <label class="z-label">LinkedIn / Portfolio / GitHub</label>
-              <input type="text" class="z-input" placeholder="linkedin.com/in/yourname" value="${escapeHtml(p.website)}" oninput="updateResumePersonal('website', this.value)" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="z-label">Professional Summary</label>
-              <textarea rows="4" class="z-input resize-y" placeholder="Briefly summarize your experience, key achievements, and core strengths..." oninput="updateResumePersonal('summary', this.value)">${escapeHtml(p.summary)}</textarea>
-              <p class="text-[11px] text-slate-400 mt-1">Tip: Keep it 2–4 concise sentences tailored to your target role.</p>
-            </div>
-          </div>
-        `;
-      }
-
-      if (tab === 'experience') {
-        const cards = r.experience.map((exp, idx) => `
-          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-3 transition-all hover:border-slate-300 dark:hover:border-slate-700">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Position #${idx + 1}</span>
-              <button type="button" onclick="removeExperience(${idx})" class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Remove
-              </button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="z-label">Job Title</label>
-                <input type="text" class="z-input" placeholder="Software Engineer" value="${escapeHtml(exp.title)}" oninput="updateExperience(${idx}, 'title', this.value)" />
-              </div>
-              <div>
-                <label class="z-label">Company</label>
-                <input type="text" class="z-input" placeholder="Acme Corp" value="${escapeHtml(exp.company)}" oninput="updateExperience(${idx}, 'company', this.value)" />
-              </div>
-              <div>
-                <label class="z-label">Location</label>
-                <input type="text" class="z-input" placeholder="New York, NY / Remote" value="${escapeHtml(exp.location)}" oninput="updateExperience(${idx}, 'location', this.value)" />
-              </div>
-              <div>
-                <label class="z-label">Start – End Date</label>
-                <input type="text" class="z-input" placeholder="Jan 2022 – Present" value="${escapeHtml(exp.dates)}" oninput="updateExperience(${idx}, 'dates', this.value)" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="z-label">Key Achievements (one bullet per line)</label>
-                <textarea rows="4" class="z-input resize-y" placeholder="Led migration to TypeScript reducing bugs by 40%&#10;Shipped billing API serving 50k+ users" oninput="updateExperience(${idx}, 'bullets', this.value)">${escapeHtml(exp.bullets)}</textarea>
-              </div>
-            </div>
-          </div>
-        `).join('');
-
-        return `
-          <div class="space-y-4">
-            ${cards || '<p class="text-xs text-slate-500 text-center py-6">No experience entries yet. Add your first role below.</p>'}
-            <button type="button" onclick="addExperience()" class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center gap-1.5 transition-all hover:bg-indigo-50/40 dark:hover:bg-indigo-500/10">
-              <i data-lucide="plus" class="w-4 h-4"></i> Add Work Experience
-            </button>
-          </div>
-        `;
-      }
-
-      if (tab === 'education') {
-        const cards = r.education.map((edu, idx) => `
-          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-3 transition-all hover:border-slate-300 dark:hover:border-slate-700">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Education #${idx + 1}</span>
-              <button type="button" onclick="removeEducation(${idx})" class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Remove
-              </button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="sm:col-span-2">
-                <label class="z-label">Degree / Program</label>
-                <input type="text" class="z-input" placeholder="B.S. in Computer Science" value="${escapeHtml(edu.degree)}" oninput="updateEducation(${idx}, 'degree', this.value)" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="z-label">Institution / University</label>
-                <input type="text" class="z-input" placeholder="University of California, Berkeley" value="${escapeHtml(edu.institution)}" oninput="updateEducation(${idx}, 'institution', this.value)" />
-              </div>
-              <div>
-                <label class="z-label">Graduation Year / Dates</label>
-                <input type="text" class="z-input" placeholder="2018 – 2022" value="${escapeHtml(edu.year)}" oninput="updateEducation(${idx}, 'year', this.value)" />
-              </div>
-              <div>
-                <label class="z-label">GPA / Honors (Optional)</label>
-                <input type="text" class="z-input" placeholder="GPA: 3.85 / 4.0" value="${escapeHtml(edu.gpa)}" oninput="updateEducation(${idx}, 'gpa', this.value)" />
-              </div>
-            </div>
-          </div>
-        `).join('');
-
-        return `
-          <div class="space-y-4">
-            ${cards || '<p class="text-xs text-slate-500 text-center py-6">No education entries yet.</p>'}
-            <button type="button" onclick="addEducation()" class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center gap-1.5 transition-all hover:bg-indigo-50/40 dark:hover:bg-indigo-500/10">
-              <i data-lucide="plus" class="w-4 h-4"></i> Add Education
-            </button>
-          </div>
-        `;
-      }
-
-      if (tab === 'skills') {
-        return `
-          <div class="space-y-5">
-            <div>
-              <label class="z-label">Skills (Comma-separated)</label>
-              <textarea rows="3" class="z-input resize-y" placeholder="TypeScript, React, Node.js, SQL, Product Strategy, Figma..." oninput="updateResumeField('skills', this.value)">${escapeHtml(r.skills)}</textarea>
-              <p class="text-[11px] text-slate-400 mt-1">Separate each skill with a comma. Rendered cleanly for both recruiters and ATS parsers.</p>
-            </div>
-            <div>
-              <label class="z-label">Certifications, Awards &amp; Key Projects (One per line, optional)</label>
-              <textarea rows="5" class="z-input resize-y" placeholder="AWS Solutions Architect Associate (2024)&#10;Open-Source Creator — Project Name" oninput="updateResumeField('certifications', this.value)">${escapeHtml(r.certifications)}</textarea>
-            </div>
-          </div>
-        `;
-      }
-      return '';
-    }
-
-    /* --- INVOICE FORM TABS --- */
-    function renderInvoiceFormTab(tab) {
-      const inv = state.invoice;
-
-      if (tab === 'details') {
-        return `
-          <div class="space-y-5">
-            <!-- Optional Company Logo Upload -->
-            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
-              <label class="z-label mb-2">Company Logo (Optional — stored locally)</label>
-              <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 flex items-center justify-center overflow-hidden shrink-0">
-                  ${inv.logo
-                    ? `<img src="${inv.logo}" alt="Logo" class="w-full h-full object-contain p-1" />`
-                    : `<i data-lucide="image-plus" class="w-6 h-6 text-slate-400"></i>`
-                  }
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer transition-colors">
-                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    <span>${inv.logo ? 'Change Logo' : 'Upload Logo'}</span>
-                    <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
-                  </label>
-                  ${inv.logo ? `
-                    <button type="button" onclick="removeLogo()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 transition-colors">
-                      <i data-lucide="x" class="w-3.5 h-3.5"></i> Remove
-                    </button>
-                  ` : ''}
-                  <p class="w-full text-[11px] text-slate-400">PNG, JPG or SVG (recommended under 500KB).</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Metadata Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="z-label">Invoice Number</label>
-                <input type="text" class="z-input font-mono" placeholder="INV-2026-001" value="${escapeHtml(inv.invoiceNumber)}" oninput="updateInvoiceField('invoiceNumber', this.value)" />
-              </div>
-              <div>
-                <label class="z-label">Currency</label>
-                <select class="z-input" onchange="updateInvoiceField('currency', this.value)">
-                  ${CURRENCIES.map((c) => `<option value="${c.code}" ${inv.currency === c.code ? 'selected' : ''}>${c.label}</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label class="z-label">Issue Date</label>
-                <input type="date" class="z-input" value="${escapeHtml(inv.issueDate)}" oninput="updateInvoiceField('issueDate', this.value)" />
-              </div>
-              <div>
-                <label class="z-label">Due Date</label>
-                <input type="date" class="z-input" value="${escapeHtml(inv.dueDate)}" oninput="updateInvoiceField('dueDate', this.value)" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="z-label">Payment Status Badge (Optional)</label>
-                <div class="grid grid-cols-4 gap-2">
-                  ${['None', 'Unpaid', 'Paid', 'Draft'].map((st) => `
-                    <button
-                      type="button"
-                      onclick="updateInvoiceField('status', '${st}'); renderEditorForm();"
-                      class="py-2 rounded-lg text-xs font-semibold border transition-all ${
-                        inv.status === st
-                          ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
-                          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300'
-                      }"
-                    >
-                      ${st}
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      if (tab === 'parties') {
-        return `
-          <div class="space-y-5">
-            <!-- From -->
-            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-3">
-              <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                <i data-lucide="store" class="w-3.5 h-3.5"></i> From (Your Business)
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="sm:col-span-2">
-                  <label class="z-label">Business / Freelancer Name</label>
-                  <input type="text" class="z-input" placeholder="Your Studio LLC" value="${escapeHtml(inv.from.name)}" oninput="updateInvoiceParty('from', 'name', this.value)" />
-                </div>
-                <div>
-                  <label class="z-label">Email</label>
-                  <input type="email" class="z-input" placeholder="billing@studio.com" value="${escapeHtml(inv.from.email)}" oninput="updateInvoiceParty('from', 'email', this.value)" />
-                </div>
-                <div>
-                  <label class="z-label">Phone</label>
-                  <input type="text" class="z-input" placeholder="+1 (555) 234-5678" value="${escapeHtml(inv.from.phone)}" oninput="updateInvoiceParty('from', 'phone', this.value)" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="z-label">Business Address</label>
-                  <textarea rows="2" class="z-input resize-y" placeholder="Street, City, Country" oninput="updateInvoiceParty('from', 'address', this.value)">${escapeHtml(inv.from.address)}</textarea>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bill To -->
-            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-3">
-              <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                <i data-lucide="user-check" class="w-3.5 h-3.5"></i> Bill To (Client)
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="sm:col-span-2">
-                  <label class="z-label">Client / Company Name</label>
-                  <input type="text" class="z-input" placeholder="Client Company Inc." value="${escapeHtml(inv.to.name)}" oninput="updateInvoiceParty('to', 'name', this.value)" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="z-label">Client Email</label>
-                  <input type="email" class="z-input" placeholder="accounts@client.com" value="${escapeHtml(inv.to.email)}" oninput="updateInvoiceParty('to', 'email', this.value)" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="z-label">Client Billing Address</label>
-                  <textarea rows="2" class="z-input resize-y" placeholder="Client Address" oninput="updateInvoiceParty('to', 'address', this.value)">${escapeHtml(inv.to.address)}</textarea>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      if (tab === 'items') {
-        const rows = inv.items.map((item, idx) => {
-          const lineAmount = (parseFloat(item.qty) || 0) * (parseFloat(item.rate) || 0);
-          return `
-            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-3 transition-all hover:border-slate-300 dark:hover:border-slate-700">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Item #${idx + 1}</span>
-                <div class="flex items-center gap-3">
-                  <span id="editor-line-total-${idx}" class="text-xs font-bold font-mono text-indigo-600 dark:text-indigo-400">${formatMoney(lineAmount)}</span>
-                  <button type="button" onclick="removeInvoiceItem(${idx})" class="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors" title="Remove row">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-              <div>
-                <label class="z-label">Item / Service Description</label>
-                <input type="text" class="z-input" placeholder="e.g. Website Design & Development" value="${escapeHtml(item.description)}" oninput="updateInvoiceItem(${idx}, 'description', this.value)" />
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="z-label">Quantity</label>
-                  <input type="number" min="0" step="any" class="z-input font-mono" value="${item.qty}" oninput="updateInvoiceItem(${idx}, 'qty', this.value)" />
-                </div>
-                <div>
-                  <label class="z-label">Rate (${getCurrencySymbol()})</label>
-                  <input type="number" min="0" step="any" class="z-input font-mono" value="${item.rate}" oninput="updateInvoiceItem(${idx}, 'rate', this.value)" />
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <div class="space-y-3.5">
-            ${rows || '<p class="text-xs text-slate-500 text-center py-6">No line items yet. Add a service or product below.</p>'}
-            <button type="button" onclick="addInvoiceItem()" class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center gap-1.5 transition-all hover:bg-indigo-50/40 dark:hover:bg-indigo-500/10">
-              <i data-lucide="plus" class="w-4 h-4"></i> Add Line Item
-            </button>
-          </div>
-        `;
-      }
-
-      if (tab === 'summary') {
-        const totals = calcInvoiceTotals();
-        return `
-          <div class="space-y-5">
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label class="z-label">Discount (%)</label>
-                <input type="number" min="0" max="100" step="any" class="z-input font-mono" value="${inv.discountRate}" oninput="updateInvoiceField('discountRate', this.value); updateSummaryBox();" />
-              </div>
-              <div>
-                <label class="z-label">Tax / VAT (%)</label>
-                <input type="number" min="0" max="100" step="any" class="z-input font-mono" value="${inv.taxRate}" oninput="updateInvoiceField('taxRate', this.value); updateSummaryBox();" />
-              </div>
-            </div>
-
-            <!-- Live Calculation Breakdown Box -->
-            <div id="editor-summary-box" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 space-y-2 text-xs">
-              <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                <span>Subtotal</span>
-                <span class="font-mono font-semibold">${formatMoney(totals.subtotal)}</span>
-              </div>
-              <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                <span>Discount (${totals.discountRate}%)</span>
-                <span class="font-mono text-emerald-600 dark:text-emerald-400">-${formatMoney(totals.discountAmount)}</span>
-              </div>
-              <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                <span>Tax (${totals.taxRate}%)</span>
-                <span class="font-mono">+${formatMoney(totals.taxAmount)}</span>
-              </div>
-              <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-sm font-bold text-slate-900 dark:text-white">
-                <span>Grand Total</span>
-                <span class="font-mono text-indigo-600 dark:text-indigo-400">${formatMoney(totals.grandTotal)}</span>
-              </div>
-            </div>
-
-            <div>
-              <label class="z-label">Payment Terms &amp; Notes</label>
-              <textarea rows="4" class="z-input resize-y" placeholder="Bank details, PayPal/Wise info, or thank you note..." oninput="updateInvoiceField('notes', this.value)">${escapeHtml(inv.notes)}</textarea>
-            </div>
-          </div>
-        `;
-      }
-      return '';
-    }
-
-    /* -------------------------------------------------------------------
-       8. STATE MUTATION HANDLERS
-       ------------------------------------------------------------------- */
-    function updateResumePersonal(field, value) {
-      state.resume.personal[field] = value;
-      saveState();
-      renderPreview();
-    }
-
-    function updateResumeField(field, value) {
-      state.resume[field] = value;
-      saveState();
-      renderPreview();
-    }
-
-    function updateExperience(idx, field, value) {
-      if (state.resume.experience[idx]) {
-        state.resume.experience[idx][field] = value;
-        saveState();
-        renderPreview();
-      }
-    }
-
-    function addExperience() {
-      state.resume.experience.push({
-        id: 'exp-' + Date.now(),
-        title: '',
-        company: '',
-        location: '',
-        dates: '',
-        bullets: ''
-      });
-      saveState();
-      renderEditorForm();
-      renderPreview();
-    }
-
-    function removeExperience(idx) {
-      state.resume.experience.splice(idx, 1);
-      saveState();
-      renderEditorForm();
-      renderPreview();
-    }
-
-    function updateEducation(idx, field, value) {
-      if (state.resume.education[idx]) {
-        state.resume.education[idx][field] = value;
-        saveState();
-        renderPreview();
-      }
-    }
-
-    function addEducation() {
-      state.resume.education.push({
-        id: 'edu-' + Date.now(),
-        degree: '',
-        institution: '',
-        year: '',
-        gpa: ''
-      });
-      saveState();
-      renderEditorForm();
-      renderPreview();
-    }
-
-    function removeEducation(idx) {
-      state.resume.education.splice(idx, 1);
-      saveState();
-      renderEditorForm();
-      renderPreview();
-    }
-
-    function updateInvoiceField(field, value) {
-      state.invoice[field] = value;
-      saveState();
-      renderPreview();
-    }
-
-    function updateInvoiceParty(party, field, value) {
-      state.invoice[party][field] = value;
-      saveState();
-      renderPreview();
-    }
-
-    function updateInvoiceItem(idx, field, value) {
-      if (state.invoice.items[idx]) {
-        state.invoice.items[idx][field] = value;
-        const item = state.invoice.items[idx];
-        const lineTotalEl = document.getElementById(`editor-line-total-${idx}`);
-        if (lineTotalEl) {
-          lineTotalEl.textContent = formatMoney((parseFloat(item.qty) || 0) * (parseFloat(item.rate) || 0));
-        }
-        saveState();
-        renderPreview();
-      }
-    }
-
-    function addInvoiceItem() {
-      state.invoice.items.push({
-        id: 'item-' + Date.now(),
-        description: '',
-        qty: 1,
-        rate: 0
-      });
-      saveState();
-      renderEditorForm();
-      renderPreview();
-    }
-
-    function removeInvoiceItem(idx) {
-      state.invoice.items.splice(idx, 1);
-      saveState();
-      renderEditorForm();
-      renderPreview();
-    }
-
-    function updateSummaryBox() {
-      const box = document.getElementById('editor-summary-box');
-      if (!box) return;
-      const totals = calcInvoiceTotals();
-      box.innerHTML = `
-        <div class="flex justify-between text-slate-600 dark:text-slate-400">
-          <span>Subtotal</span>
-          <span class="font-mono font-semibold">${formatMoney(totals.subtotal)}</span>
-        </div>
-        <div class="flex justify-between text-slate-600 dark:text-slate-400">
-          <span>Discount (${totals.discountRate}%)</span>
-          <span class="font-mono text-emerald-600 dark:text-emerald-400">-${formatMoney(totals.discountAmount)}</span>
-        </div>
-        <div class="flex justify-between text-slate-600 dark:text-slate-400">
-          <span>Tax (${totals.taxRate}%)</span>
-          <span class="font-mono">+${formatMoney(totals.taxAmount)}</span>
-        </div>
-        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-sm font-bold text-slate-900 dark:text-white">
-          <span>Grand Total</span>
-          <span class="font-mono text-indigo-600 dark:text-indigo-400">${formatMoney(totals.grandTotal)}</span>
-        </div>
-      `;
-    }
-
-    function handleLogoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      if (file.size > 1500000) {
-        showToast('Please select an image smaller than 1.5MB.', 'warning');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        state.invoice.logo = e.target.result;
-        saveState();
-        renderEditorForm();
-        renderPreview();
-        showToast('Company logo added!', 'success');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function removeLogo() {
-      state.invoice.logo = '';
-      saveState();
-      renderEditorForm();
-      renderPreview();
-    }
-
-    /* -------------------------------------------------------------------
-       9. LIVE A4 DOCUMENT RENDERERS (RESUME & INVOICE TEMPLATES)
-       ------------------------------------------------------------------- */
-    function renderPreview(animate = false) {
-      const paper = document.getElementById('a4-paper');
-      if (!paper) return;
-
-      const accent = getAccent();
-      let html = '';
-
-      if (state.mode === 'resume') {
-        if (state.resumeTemplate === 'modern') html = renderResumeModern(state.resume, accent);
-        else if (state.resumeTemplate === 'executive') html = renderResumeExecutive(state.resume, accent);
-        else html = renderResumeMinimal(state.resume, accent);
-      } else {
-        if (state.invoiceTemplate === 'saas') html = renderInvoiceSaaS(state.invoice, accent);
-        else html = renderInvoiceClassic(state.invoice, accent);
-      }
-
-      paper.innerHTML = animate ? `<div class="animate-fade-slide">${html}</div>` : html;
-      requestAnimationFrame(updateA4Scale);
-    }
-
-    function parseBullets(text) {
-      return (text || '')
-        .split('\n')
-        .map((line) => line.replace(/^[•\-\*]\s*/, '').trim())
-        .filter(Boolean);
-    }
-
-    function parseSkills(text) {
-      return (text || '')
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean);
-    }
-
-    /* --- RESUME TEMPLATE 1: MODERN CLEAN (ATS-Friendly) --- */
-    function renderResumeModern(r, accent) {
-      const p = r.personal;
-      const contacts = [p.email, p.phone, p.location, p.website].filter(Boolean);
-      const skills = parseSkills(r.skills);
-      const certs = parseBullets(r.certifications);
-
-      return `
-        <div class="p-11 font-sans text-slate-800 leading-relaxed" style="min-height:1123px;">
-          <!-- Top Accent Bar -->
-          <div class="h-1.5 w-16 rounded-full mb-5" style="background-color:${accent.hex};"></div>
-
-          <!-- Header -->
-          <header class="pb-5 border-b border-slate-200">
-            <h1 class="font-display text-3xl font-extrabold tracking-tight text-slate-900">
-              ${escapeHtml(p.fullName || 'Your Name')}
-            </h1>
-            ${p.jobTitle ? `<p class="text-base font-semibold mt-1" style="color:${accent.hex};">${escapeHtml(p.jobTitle)}</p>` : ''}
-            ${contacts.length ? `
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-xs text-slate-600">
-                ${contacts.map((c, i) => `<span>${escapeHtml(c)}</span>${i < contacts.length - 1 ? '<span class="text-slate-300">&bull;</span>' : ''}`).join('')}
-              </div>
-            ` : ''}
-          </header>
-
-          <!-- Summary -->
-          ${p.summary ? `
-            <section class="mt-6 print-avoid-break">
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] mb-2" style="color:${accent.hex};">Professional Summary</h2>
-              <p class="text-[13px] text-slate-700 leading-relaxed">${nl2br(p.summary)}</p>
-            </section>
-          ` : ''}
-
-          <!-- Experience -->
-          ${r.experience.length ? `
-            <section class="mt-6">
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] pb-1.5 border-b border-slate-200 mb-3.5" style="color:${accent.hex};">Work Experience</h2>
-              <div class="space-y-5">
-                ${r.experience.map((exp) => {
-                  const bullets = parseBullets(exp.bullets);
-                  return `
-                    <div class="print-avoid-break">
-                      <div class="flex items-baseline justify-between gap-4">
-                        <h3 class="font-display text-sm font-bold text-slate-900">${escapeHtml(exp.title || 'Job Title')}</h3>
-                        <span class="text-xs font-medium text-slate-500 shrink-0">${escapeHtml(exp.dates)}</span>
-                      </div>
-                      <div class="flex items-baseline justify-between gap-4 text-xs text-slate-600 mt-0.5">
-                        <span class="font-semibold text-slate-700">${escapeHtml(exp.company)}</span>
-                        <span>${escapeHtml(exp.location)}</span>
-                      </div>
-                      ${bullets.length ? `
-                        <ul class="mt-2 space-y-1.5 list-disc pl-4 text-[12.5px] text-slate-700">
-                          ${bullets.map((b) => `<li class="pl-0.5">${escapeHtml(b)}</li>`).join('')}
-                        </ul>
-                      ` : ''}
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </section>
-          ` : ''}
-
-          <!-- Education -->
-          ${r.education.length ? `
-            <section class="mt-6 print-avoid-break">
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] pb-1.5 border-b border-slate-200 mb-3" style="color:${accent.hex};">Education</h2>
-              <div class="space-y-3">
-                ${r.education.map((edu) => `
-                  <div class="flex items-baseline justify-between gap-4">
-                    <div>
-                      <h3 class="font-display text-[13.5px] font-bold text-slate-900">${escapeHtml(edu.degree || 'Degree')}</h3>
-                      <p class="text-xs text-slate-600">${escapeHtml(edu.institution)}${edu.gpa ? ` &bull; <span class="text-slate-500">${escapeHtml(edu.gpa)}</span>` : ''}</p>
-                    </div>
-                    <span class="text-xs font-medium text-slate-500 shrink-0">${escapeHtml(edu.year)}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </section>
-          ` : ''}
-
-          <!-- Skills -->
-          ${skills.length ? `
-            <section class="mt-6 print-avoid-break">
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] pb-1.5 border-b border-slate-200 mb-3" style="color:${accent.hex};">Core Skills</h2>
-              <div class="flex flex-wrap gap-1.5">
-                ${skills.map((s) => `
-                  <span class="px-2.5 py-1 rounded-md text-[11.5px] font-medium" style="background-color:${accent.soft}; color:${accent.dark}; border: 1px solid ${accent.border};">
-                    ${escapeHtml(s)}
-                  </span>
-                `).join('')}
-              </div>
-            </section>
-          ` : ''}
-
-          <!-- Certifications & Extras -->
-          ${certs.length ? `
-            <section class="mt-6 print-avoid-break">
-              <h2 class="text-[11px] font-bold uppercase tracking-[0.14em] pb-1.5 border-b border-slate-200 mb-2.5" style="color:${accent.hex};">Certifications &amp; Highlights</h2>
-              <ul class="space-y-1 list-disc pl-4 text-[12.5px] text-slate-700">
-                ${certs.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
-              </ul>
-            </section>
-          ` : ''}
-        </div>
-      `;
-    }
-
-    /* --- RESUME TEMPLATE 2: EXECUTIVE CLASSIC --- */
-    function renderResumeExecutive(r, accent) {
-      const p = r.personal;
-      const contacts = [p.location, p.phone, p.email, p.website].filter(Boolean);
-      const skills = parseSkills(r.skills);
-      const certs = parseBullets(r.certifications);
-
-      return `
-        <div class="p-12 font-sans text-slate-900 leading-relaxed" style="min-height:1123px;">
-          <!-- Centered Traditional Executive Header -->
-          <header class="text-center pb-5 border-b-2" style="border-color:${accent.hex};">
-            <h1 class="font-serif text-[28px] font-bold tracking-tight text-slate-900 uppercase">
-              ${escapeHtml(p.fullName || 'Your Name')}
-            </h1>
-            ${p.jobTitle ? `<p class="text-sm font-semibold tracking-wide uppercase text-slate-600 mt-1">${escapeHtml(p.jobTitle)}</p>` : ''}
-            ${contacts.length ? `
-              <p class="text-xs text-slate-600 mt-2.5">
-                ${contacts.map((c) => escapeHtml(c)).join(' &nbsp;|&nbsp; ')}
+  <section id="builder-section" class="w-full max-w-[1600px] mx-auto px-0 sm:px-4 lg:px-6 py-0 sm:py-6 scroll-mt-20">
+    <div id="main-workspace" class="flex flex-col lg:flex-row w-full min-w-0 sm:rounded-2xl overflow-hidden sm:border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-950 sm:shadow-xl">
+
+      <!-- LEFT PANEL: FORM EDITOR -->
+      <div id="editor-pane" class="w-full lg:w-[45%] xl:w-[43%] min-w-0 border-r border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 flex flex-col lg:h-[820px] lg:overflow-hidden">
+        <!-- Editor Top Bar -->
+        <div class="px-3.5 sm:px-5 pt-3.5 pb-3 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/40 shrink-0 min-w-0">
+          <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
+            <div class="min-w-0">
+              <h2 id="editor-heading" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight truncate">
+                Resume Builder
+              </h2>
+              <p id="editor-subheading" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+                Fill once, preview across 10 global templates.
               </p>
-            ` : ''}
-          </header>
-
-          ${p.summary ? `
-            <section class="mt-6 print-avoid-break">
-              <h2 class="font-serif text-xs font-bold uppercase tracking-widest pb-1 border-b border-slate-300 mb-2.5" style="color:${accent.dark};">Executive Profile</h2>
-              <p class="text-[12.5px] text-slate-800 leading-relaxed">${nl2br(p.summary)}</p>
-            </section>
-          ` : ''}
-
-          ${r.experience.length ? `
-            <section class="mt-6">
-              <h2 class="font-serif text-xs font-bold uppercase tracking-widest pb-1 border-b border-slate-300 mb-3.5" style="color:${accent.dark};">Professional Experience</h2>
-              <div class="space-y-4">
-                ${r.experience.map((exp) => {
-                  const bullets = parseBullets(exp.bullets);
-                  return `
-                    <div class="print-avoid-break">
-                      <div class="flex justify-between items-baseline">
-                        <h3 class="text-[13.5px] font-bold text-slate-900">${escapeHtml(exp.company || 'Company Name')}</h3>
-                        <span class="text-xs font-semibold text-slate-600">${escapeHtml(exp.location)}</span>
-                      </div>
-                      <div class="flex justify-between items-baseline italic text-xs text-slate-700 mt-0.5">
-                        <span class="font-medium">${escapeHtml(exp.title || 'Job Title')}</span>
-                        <span>${escapeHtml(exp.dates)}</span>
-                      </div>
-                      ${bullets.length ? `
-                        <ul class="mt-2 space-y-1 list-disc pl-5 text-[12.5px] text-slate-800">
-                          ${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
-                        </ul>
-                      ` : ''}
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </section>
-          ` : ''}
-
-          ${r.education.length ? `
-            <section class="mt-6 print-avoid-break">
-              <h2 class="font-serif text-xs font-bold uppercase tracking-widest pb-1 border-b border-slate-300 mb-3" style="color:${accent.dark};">Education</h2>
-              <div class="space-y-2.5">
-                ${r.education.map((edu) => `
-                  <div class="flex justify-between items-baseline">
-                    <div>
-                      <span class="text-[13px] font-bold text-slate-900">${escapeHtml(edu.institution || 'Institution')}</span>
-                      <div class="text-xs text-slate-700 italic">${escapeHtml(edu.degree)}${edu.gpa ? ` — ${escapeHtml(edu.gpa)}` : ''}</div>
-                    </div>
-                    <span class="text-xs text-slate-600 font-medium">${escapeHtml(edu.year)}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </section>
-          ` : ''}
-
-          ${skills.length ? `
-            <section class="mt-6 print-avoid-break">
-              <h2 class="font-serif text-xs font-bold uppercase tracking-widest pb-1 border-b border-slate-300 mb-2.5" style="color:${accent.dark};">Skills &amp; Competencies</h2>
-              <p class="text-[12.5px] text-slate-800 leading-relaxed">${skills.map((s) => escapeHtml(s)).join(' &bull; ')}</p>
-            </section>
-          ` : ''}
-
-          ${certs.length ? `
-            <section class="mt-6 print-avoid-break">
-              <h2 class="font-serif text-xs font-bold uppercase tracking-widest pb-1 border-b border-slate-300 mb-2.5" style="color:${accent.dark};">Certifications &amp; Honors</h2>
-              <ul class="space-y-1 list-disc pl-5 text-[12.5px] text-slate-800">
-                ${certs.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
-              </ul>
-            </section>
-          ` : ''}
-        </div>
-      `;
-    }
-
-    /* --- RESUME TEMPLATE 3: MINIMALIST TECH --- */
-    function renderResumeMinimal(r, accent) {
-      const p = r.personal;
-      const contacts = [p.email, p.phone, p.location, p.website].filter(Boolean);
-      const skills = parseSkills(r.skills);
-      const certs = parseBullets(r.certifications);
-
-      return `
-        <div class="p-11 font-sans text-slate-800 leading-normal" style="min-height:1123px;">
-          <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200">
-            <div>
-              <h1 class="font-display text-3xl font-extrabold tracking-tight text-slate-950">${escapeHtml(p.fullName || 'Your Name')}</h1>
-              ${p.jobTitle ? `<p class="font-mono text-xs font-medium mt-1.5" style="color:${accent.hex};">// ${escapeHtml(p.jobTitle)}</p>` : ''}
             </div>
-            <div class="text-right font-mono text-[11px] text-slate-500 space-y-0.5">
-              ${contacts.map((c) => `<div>${escapeHtml(c)}</div>`).join('')}
-            </div>
-          </header>
-
-          ${p.summary ? `
-            <section class="mt-6 grid grid-cols-12 gap-4 print-avoid-break">
-              <div class="col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">About</div>
-              <div class="col-span-9 text-[12.5px] text-slate-700 leading-relaxed">${nl2br(p.summary)}</div>
-            </section>
-          ` : ''}
-
-          ${r.experience.length ? `
-            <section class="mt-6 grid grid-cols-12 gap-4">
-              <div class="col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Experience</div>
-              <div class="col-span-9 space-y-5">
-                ${r.experience.map((exp) => {
-                  const bullets = parseBullets(exp.bullets);
-                  return `
-                    <div class="print-avoid-break">
-                      <div class="flex items-baseline justify-between gap-2">
-                        <h3 class="font-display text-[13.5px] font-bold text-slate-950">${escapeHtml(exp.title || 'Role')} <span class="font-normal text-slate-400">@</span> <span style="color:${accent.hex};">${escapeHtml(exp.company)}</span></h3>
-                        <span class="font-mono text-[11px] text-slate-500 shrink-0">${escapeHtml(exp.dates)}</span>
-                      </div>
-                      ${exp.location ? `<div class="font-mono text-[10.5px] text-slate-400 mt-0.5">${escapeHtml(exp.location)}</div>` : ''}
-                      ${bullets.length ? `
-                        <ul class="mt-2 space-y-1.5 text-[12.5px] text-slate-700">
-                          ${bullets.map((b) => `<li class="flex gap-2"><span style="color:${accent.hex};" class="font-mono select-none">&rsaquo;</span><span>${escapeHtml(b)}</span></li>`).join('')}
-                        </ul>
-                      ` : ''}
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </section>
-          ` : ''}
-
-          ${skills.length ? `
-            <section class="mt-6 grid grid-cols-12 gap-4 print-avoid-break">
-              <div class="col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Tech &amp; Skills</div>
-              <div class="col-span-9 flex flex-wrap gap-1.5">
-                ${skills.map((s) => `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">${escapeHtml(s)}</span>`).join('')}
-              </div>
-            </section>
-          ` : ''}
-
-          ${r.education.length ? `
-            <section class="mt-6 grid grid-cols-12 gap-4 print-avoid-break">
-              <div class="col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Education</div>
-              <div class="col-span-9 space-y-3">
-                ${r.education.map((edu) => `
-                  <div class="flex justify-between items-baseline gap-2">
-                    <div>
-                      <div class="text-[13px] font-bold text-slate-900">${escapeHtml(edu.degree)}</div>
-                      <div class="text-xs text-slate-600">${escapeHtml(edu.institution)}${edu.gpa ? ` &bull; ${escapeHtml(edu.gpa)}` : ''}</div>
-                    </div>
-                    <span class="font-mono text-[11px] text-slate-500 shrink-0">${escapeHtml(edu.year)}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </section>
-          ` : ''}
-
-          ${certs.length ? `
-            <section class="mt-6 grid grid-cols-12 gap-4 print-avoid-break">
-              <div class="col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Highlights</div>
-              <div class="col-span-9 space-y-1 text-[12.5px] text-slate-700">
-                ${certs.map((c) => `<div class="flex gap-2"><span style="color:${accent.hex};" class="font-mono">&rsaquo;</span><span>${escapeHtml(c)}</span></div>`).join('')}
-              </div>
-            </section>
-          ` : ''}
-        </div>
-      `;
-    }
-
-    /* --- INVOICE STATUS BADGE HELPER --- */
-    function renderStatusBadge(status) {
-      if (!status || status === 'None') return '';
-      const map = {
-        Paid:   'background:#ecfdf5; color:#047857; border:1px solid #a7f3d0;',
-        Unpaid: 'background:#fff1f2; color:#be123c; border:1px solid #fecdd3;',
-        Draft:  'background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;'
-      };
-      return `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider" style="${map[status] || map.Draft}">${escapeHtml(status)}</span>`;
-    }
-
-    /* --- INVOICE TEMPLATE 1: MODERN SAAS --- */
-    function renderInvoiceSaaS(inv, accent) {
-      const totals = calcInvoiceTotals();
-
-      return `
-        <div class="flex flex-col justify-between font-sans text-slate-800" style="min-height:1123px;">
-          <div>
-            <!-- Top Brand Strip -->
-            <div class="h-2.5 w-full" style="background-color:${accent.hex};"></div>
-
-            <div class="p-11">
-              <!-- Header Row -->
-              <div class="flex items-start justify-between gap-6">
-                <div class="flex items-start gap-4">
-                  ${inv.logo ? `<img src="${inv.logo}" alt="Company Logo" class="w-16 h-16 object-contain rounded-lg border border-slate-100" />` : ''}
-                  <div>
-                    <h1 class="font-display text-xl font-extrabold text-slate-900">${escapeHtml(inv.from.name || 'Your Business Name')}</h1>
-                    <div class="text-xs text-slate-500 mt-1 space-y-0.5">
-                      ${inv.from.address ? `<div>${nl2br(inv.from.address)}</div>` : ''}
-                      ${inv.from.email ? `<div>${escapeHtml(inv.from.email)}</div>` : ''}
-                      ${inv.from.phone ? `<div>${escapeHtml(inv.from.phone)}</div>` : ''}
-                    </div>
-                  </div>
-                </div>
-
-                <div class="text-right shrink-0">
-                  <div class="font-display text-3xl font-extrabold tracking-tight" style="color:${accent.hex};">INVOICE</div>
-                  <div class="font-mono text-xs font-semibold text-slate-600 mt-1">#${escapeHtml(inv.invoiceNumber || '001')}</div>
-                  <div class="mt-2">${renderStatusBadge(inv.status)}</div>
-                </div>
-              </div>
-
-              <!-- Bill To & Dates Card -->
-              <div class="mt-9 grid grid-cols-12 gap-6 p-5 rounded-xl border border-slate-200/80 bg-slate-50/70">
-                <div class="col-span-7">
-                  <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Bill To</div>
-                  <div class="font-display text-sm font-bold text-slate-900">${escapeHtml(inv.to.name || 'Client Name')}</div>
-                  ${inv.to.email ? `<div class="text-xs text-slate-600 mt-0.5">${escapeHtml(inv.to.email)}</div>` : ''}
-                  ${inv.to.address ? `<div class="text-xs text-slate-500 mt-1 leading-relaxed">${nl2br(inv.to.address)}</div>` : ''}
-                </div>
-                <div class="col-span-5 flex flex-col justify-center space-y-2 text-xs border-l border-slate-200/80 pl-5">
-                  <div class="flex justify-between">
-                    <span class="text-slate-500">Issue Date</span>
-                    <span class="font-semibold font-mono text-slate-800">${escapeHtml(inv.issueDate || '—')}</span>
-                  </div>
-                  <div class="flex justify-between">
-                    <span class="text-slate-500">Due Date</span>
-                    <span class="font-semibold font-mono text-slate-800">${escapeHtml(inv.dueDate || '—')}</span>
-                  </div>
-                  <div class="flex justify-between pt-2 border-t border-slate-200/80">
-                    <span class="font-bold text-slate-700">Amount Due</span>
-                    <span class="font-mono font-extrabold text-sm" style="color:${accent.hex};">${formatMoney(totals.grandTotal)}</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Line Items Table -->
-              <div class="mt-8">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr class="border-b-2 text-[11px] font-bold uppercase tracking-wider text-slate-500" style="border-color:${accent.hex};">
-                      <th class="py-3 pr-4">Description</th>
-                      <th class="py-3 px-3 text-right w-20">Qty</th>
-                      <th class="py-3 px-3 text-right w-28">Rate</th>
-                      <th class="py-3 pl-3 text-right w-32">Amount</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-100 text-[13px]">
-                    ${inv.items.map((item) => {
-                      const amt = (parseFloat(item.qty) || 0) * (parseFloat(item.rate) || 0);
-                      return `
-                        <tr class="print-avoid-break">
-                          <td class="py-3.5 pr-4 font-medium text-slate-800">${escapeHtml(item.description || 'Service / Product')}</td>
-                          <td class="py-3.5 px-3 text-right font-mono text-slate-600">${escapeHtml(item.qty)}</td>
-                          <td class="py-3.5 px-3 text-right font-mono text-slate-600">${formatMoney(item.rate)}</td>
-                          <td class="py-3.5 pl-3 text-right font-mono font-semibold text-slate-900">${formatMoney(amt)}</td>
-                        </tr>
-                      `;
-                    }).join('')}
-                  </tbody>
-                </table>
-              </div>
-
-              <!-- Totals Block -->
-              <div class="mt-8 flex justify-end print-avoid-break">
-                <div class="w-72 space-y-2 text-xs">
-                  <div class="flex justify-between py-1 text-slate-600">
-                    <span>Subtotal</span>
-                    <span class="font-mono font-semibold text-slate-800">${formatMoney(totals.subtotal)}</span>
-                  </div>
-                  ${totals.discountRate > 0 ? `
-                    <div class="flex justify-between py-1 text-slate-600">
-                      <span>Discount (${totals.discountRate}%)</span>
-                      <span class="font-mono text-emerald-600">-${formatMoney(totals.discountAmount)}</span>
-                    </div>
-                  ` : ''}
-                  ${totals.taxRate > 0 ? `
-                    <div class="flex justify-between py-1 text-slate-600">
-                      <span>Tax (${totals.taxRate}%)</span>
-                      <span class="font-mono text-slate-800">+${formatMoney(totals.taxAmount)}</span>
-                    </div>
-                  ` : ''}
-                  <div class="flex justify-between items-center px-4 py-3 rounded-xl mt-2" style="background-color:${accent.soft}; border:1px solid ${accent.border};">
-                    <span class="font-display font-bold text-sm" style="color:${accent.dark};">Total Due</span>
-                    <span class="font-mono font-extrabold text-lg" style="color:${accent.hex};">${formatMoney(totals.grandTotal)}</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Notes -->
-              ${inv.notes ? `
-                <div class="mt-10 pt-6 border-t border-slate-200 print-avoid-break">
-                  <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Payment Terms &amp; Notes</div>
-                  <p class="text-xs text-slate-600 leading-relaxed">${nl2br(inv.notes)}</p>
-                </div>
-              ` : ''}
-            </div>
-          </div>
-
-          <!-- Clean Bottom Accent Footer -->
-          <div class="px-11 py-5 border-t border-slate-100 text-[11px] text-slate-400 flex justify-between">
-            <span>${escapeHtml(inv.from.name || '')}</span>
-            <span>Invoice #${escapeHtml(inv.invoiceNumber || '')}</span>
-          </div>
-        </div>
-      `;
-    }
-
-    /* --- INVOICE TEMPLATE 2: CLASSIC CORPORATE --- */
-    function renderInvoiceClassic(inv, accent) {
-      const totals = calcInvoiceTotals();
-
-      return `
-        <div class="p-12 font-sans text-slate-900 flex flex-col justify-between" style="min-height:1123px;">
-          <div>
-            <!-- Classic Corporate Header -->
-            <div class="flex items-start justify-between pb-6 border-b-2 border-slate-900">
-              <div class="flex items-center gap-4">
-                ${inv.logo ? `<img src="${inv.logo}" alt="Logo" class="w-16 h-16 object-contain" />` : ''}
-                <div>
-                  <h1 class="font-serif text-2xl font-bold text-slate-900">${escapeHtml(inv.from.name || 'Your Business Name')}</h1>
-                  <div class="text-xs text-slate-600 mt-1">
-                    ${inv.from.address ? `<div>${nl2br(inv.from.address)}</div>` : ''}
-                    <div>${[inv.from.email, inv.from.phone].filter(Boolean).map(escapeHtml).join(' • ')}</div>
-                  </div>
-                </div>
-              </div>
-              <div class="text-right">
-                <h2 class="font-serif text-2xl font-bold uppercase tracking-widest" style="color:${accent.dark};">Invoice</h2>
-                <div class="mt-2">${renderStatusBadge(inv.status)}</div>
-              </div>
-            </div>
-
-            <!-- Parties & Metadata -->
-            <div class="grid grid-cols-2 gap-8 mt-7 text-xs">
-              <div>
-                <div class="font-bold uppercase tracking-wider text-slate-500 mb-1.5">Billed To:</div>
-                <div class="text-sm font-bold text-slate-900">${escapeHtml(inv.to.name || 'Client Name')}</div>
-                ${inv.to.email ? `<div class="text-slate-600 mt-0.5">${escapeHtml(inv.to.email)}</div>` : ''}
-                ${inv.to.address ? `<div class="text-slate-600 mt-1">${nl2br(inv.to.address)}</div>` : ''}
-              </div>
-              <div class="flex justify-end">
-                <table class="text-xs w-60">
-                  <tr>
-                    <td class="py-1 font-bold text-slate-500">Invoice Number:</td>
-                    <td class="py-1 text-right font-mono font-semibold">${escapeHtml(inv.invoiceNumber || '—')}</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1 font-bold text-slate-500">Issue Date:</td>
-                    <td class="py-1 text-right font-mono">${escapeHtml(inv.issueDate || '—')}</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1 font-bold text-slate-500">Due Date:</td>
-                    <td class="py-1 text-right font-mono">${escapeHtml(inv.dueDate || '—')}</td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-
-            <!-- Bordered Corporate Table -->
-            <div class="mt-8">
-              <table class="w-full border border-slate-300 border-collapse text-xs">
-                <thead>
-                  <tr style="background-color:${accent.hex}; color:#ffffff;">
-                    <th class="py-2.5 px-3.5 text-left font-bold uppercase tracking-wider">Item Description</th>
-                    <th class="py-2.5 px-3 text-right font-bold uppercase tracking-wider w-20">Qty</th>
-                    <th class="py-2.5 px-3 text-right font-bold uppercase tracking-wider w-28">Unit Price</th>
-                    <th class="py-2.5 px-3.5 text-right font-bold uppercase tracking-wider w-32">Total</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-200">
-                  ${inv.items.map((item, i) => {
-                    const amt = (parseFloat(item.qty) || 0) * (parseFloat(item.rate) || 0);
-                    return `
-                      <tr class="${i % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} print-avoid-break">
-                        <td class="py-3 px-3.5 text-slate-800 font-medium">${escapeHtml(item.description || 'Service / Product')}</td>
-                        <td class="py-3 px-3 text-right font-mono">${escapeHtml(item.qty)}</td>
-                        <td class="py-3 px-3 text-right font-mono">${formatMoney(item.rate)}</td>
-                        <td class="py-3 px-3.5 text-right font-mono font-semibold">${formatMoney(amt)}</td>
-                      </tr>
-                    `;
-                  }).join('')}
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Totals -->
-            <div class="mt-6 flex justify-end print-avoid-break">
-              <table class="w-72 text-xs">
-                <tr>
-                  <td class="py-1.5 text-slate-600">Subtotal</td>
-                  <td class="py-1.5 text-right font-mono font-semibold">${formatMoney(totals.subtotal)}</td>
-                </tr>
-                ${totals.discountRate > 0 ? `
-                  <tr>
-                    <td class="py-1.5 text-slate-600">Discount (${totals.discountRate}%)</td>
-                    <td class="py-1.5 text-right font-mono">-${formatMoney(totals.discountAmount)}</td>
-                  </tr>
-                ` : ''}
-                ${totals.taxRate > 0 ? `
-                  <tr>
-                    <td class="py-1.5 text-slate-600">Tax (${totals.taxRate}%)</td>
-                    <td class="py-1.5 text-right font-mono">+${formatMoney(totals.taxAmount)}</td>
-                  </tr>
-                ` : ''}
-                <tr class="border-t-2 border-slate-900 text-sm font-bold">
-                  <td class="py-2.5">Grand Total</td>
-                  <td class="py-2.5 text-right font-mono" style="color:${accent.dark};">${formatMoney(totals.grandTotal)}</td>
-                </tr>
-              </table>
-            </div>
-
-            ${inv.notes ? `
-              <div class="mt-10 p-4 border border-slate-200 bg-slate-50 rounded print-avoid-break">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Terms &amp; Payment Instructions</div>
-                <p class="text-xs text-slate-600 leading-relaxed">${nl2br(inv.notes)}</p>
-              </div>
-            ` : ''}
-          </div>
-
-          <div class="pt-6 border-t border-slate-200 text-center text-[11px] text-slate-500">
-            Thank you for your business!
-          </div>
-        </div>
-      `;
-    }
-
-    /* -------------------------------------------------------------------
-       10. ATS-FRIENDLY PDF EXPORT + CONFETTI CELEBRATION
-       ------------------------------------------------------------------- */
-    function handleDownloadPDF() {
-      // Set clean document title so browser suggests a great PDF filename
-      const originalTitle = document.title;
-      if (state.mode === 'resume') {
-        const cleanName = (state.resume.personal.fullName || 'Resume').replace(/[^a-z0-9]+/gi, '_');
-        document.title = `${cleanName}_Resume_ZeroPayDocs`;
-      } else {
-        const cleanInv = (state.invoice.invoiceNumber || 'Invoice').replace(/[^a-z0-9\-]+/gi, '_');
-        document.title = `${cleanInv}_ZeroPayDocs`;
-      }
-
-      // Subtle confetti celebration
-      try {
-        if (typeof confetti === 'function') {
-          confetti({
-            particleCount: 55,
-            spread: 62,
-            origin: { y: 0.72 },
-            colors: ['#4f46e5', '#10b981', '#8b5cf6', '#f59e0b']
-          });
-        }
-      } catch (e) {}
-
-      showToast("Choose 'Save as PDF' in the print dialog for a crisp, ATS-friendly PDF!", 'info');
-
-      // Slight delay so toast and confetti appear smoothly before native print dialog opens
-      setTimeout(() => {
-        window.print();
-        document.title = originalTitle;
-      }, 320);
-    }
-
-    /* -------------------------------------------------------------------
-       11. INITIALIZATION & RESIZE LISTENERS
-       ------------------------------------------------------------------- */
-    function init() {
-      loadState();
-      applyTheme();
-      lucide.createIcons();
-
-      renderEditorTabs();
-      renderEditorForm();
-      renderPreviewToolbar();
-      renderPreview();
-
-      // Position sliding pill once fonts/layout settle
-      requestAnimationFrame(() => {
-        updateModeSlider();
-        updateA4Scale();
-      });
-
-      // Responsive layout handler
-      window.addEventListener('resize', () => {
-        updateModeSlider();
-        updateA4Scale();
-        const editorPane = document.getElementById('editor-pane');
-        const previewPane = document.getElementById('preview-pane');
-        if (window.innerWidth >= 1024) {
-          editorPane.classList.remove('hidden');
-          previewPane.classList.remove('hidden');
-          previewPane.classList.add('flex');
-        } else {
-          setMobileView(state.mobileView);
-        }
-      });
-
-      // Observe preview container width changes
-      const scrollArea = document.getElementById('preview-scroll-area');
-      if (window.ResizeObserver && scrollArea) {
-        new ResizeObserver(() => updateA4Scale()).observe(scrollArea);
-      }
-
-      // Close modal on Escape key
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeClearConfirm();
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', init);
-  </script>
-</body>
-</html>
+    
